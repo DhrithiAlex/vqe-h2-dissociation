@@ -124,6 +124,8 @@ def fold_cx_gates(circuit: QuantumCircuit, scale_factor: int) -> QuantumCircuit:
     -------
     QuantumCircuit with folded CX gates.
     """
+    if not isinstance(scale_factor,int) or scale_factor<1 or scale_factor%2==0:
+        raise ValueError("CX fold factor must be a positive odd integer")
     if scale_factor == 1:
         return circuit
 
@@ -150,8 +152,8 @@ def zne_extrapolate(scale_factors: list, energies: list) -> float:
     Quadratic (degree-2) is preferred over linear when using three scale
     factors, as it captures the curvature of the noise-energy relationship.
     """
-    coeffs = np.polyfit(scale_factors, energies, deg=2)
-    return float(np.polyval(coeffs, 0))
+    from validation import quadratic_intercept
+    return quadratic_intercept(scale_factors, energies)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
