@@ -10,7 +10,7 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy==2.3.5 scipy==1.17.0
       - run: python -m unittest discover -s tests -v
-      - run: pip install qiskit qiskit-nature pyscf
+      - run: pip install qiskit==2.6.3 qiskit-nature==0.8.0 pyscf==2.15.1
       - run: python -c "from lab_model import run; r=run('H2 STO-3G (optional)',4,.74); assert r['metrics']['Absolute error'] < 1e-7"
       - run: python validation.py
       - run: python -m pip install playwright==1.62.0
