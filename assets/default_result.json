@@ -1,0 +1,63 @@
+{
+  "inputs": {
+    "mode": "Hubbard dimer (illustrative)",
+    "interaction": 4,
+    "distance": 0.74
+  },
+  "metrics": {
+    "Variational energy": -0.8284271247461901,
+    "Exact eigenvalue": -0.8284271247461902,
+    "Independent reference": -0.8284271247461903,
+    "Absolute error": 2.220446049250313e-16,
+    "Hamiltonian dimension": 2
+  },
+  "plot": {
+    "xlabel": "Optimizer iteration",
+    "ylabel": "Energy (t)",
+    "series": [
+      {
+        "name": "Variational trajectory",
+        "x": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0
+        ],
+        "y": [
+          1.395594809173783,
+          -0.7987569160588355,
+          -0.828426675416595,
+          -0.8284271131143984,
+          -0.8284271247461849,
+          -0.8284271247461901,
+          -0.8284271247461901
+        ]
+      },
+      {
+        "name": "Reference",
+        "x": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0
+        ],
+        "y": [
+          -0.8284271247461903,
+          -0.8284271247461903,
+          -0.8284271247461903,
+          -0.8284271247461903,
+          -0.8284271247461903,
+          -0.8284271247461903,
+          -0.8284271247461903
+        ]
+      }
+    ]
+  },
+  "note": "Classical real-vector Rayleigh minimization, not a quantum circuit or quantum hardware VQE. Dimer is a toy Hamiltonian, not H2; optional H2 uses independent FCI and finite STO-3G basis."
+}
